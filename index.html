@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerPro Electric - Professional Electrical Services</title>
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #004e89;
+            --accent-color: #ffd23f;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+            background: rgba(255, 210, 63, 0.1);
+        }
+
+        .emergency-btn {
+            background: linear-gradient(45deg, #dc3545, #ff4757);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(0, 78, 137, 0.9)), 
+                        radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.3), transparent),
+                        radial-gradient(circle at 80% 20%, rgba(255, 210, 63, 0.3), transparent);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Calculator Section */
+        .calculator {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .calc-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group select option {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .calc-result {
+            grid-column: 1 / -1;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .calc-result h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-result p {
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team {
+            background: linear-gradient(135deg, var(--light-color), rgba(255, 210, 63, 0.1));
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            margin: 2rem auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .member-info {
+            padding: 0 2rem 2rem;
+        }
+
+        .member-info h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-info .role {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .member-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a1a;
+            color: white;
+            padding: 3rem 0 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .calc-form {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span>PowerPro Electric</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#calculator">Quote</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:+1234567890" class="emergency-btn">24/7 Emergency</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Professional Electrical Services</h1>
+                <p>Licensed, insured, and available 24/7 for all your electrical needs. Quality work guaranteed with over 15 years of experience.</p>
+                <div class="hero-buttons">
+                    <a href="#calculator" class="btn btn-primary">Get Free Quote</a>
+                    <a href="tel:+1234567890" class="btn btn-outline">Call Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Electrical Services</h2>
+                    <p>From simple repairs to complex installations, we handle all types of electrical work with precision and safety.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Residential Wiring</h3>
+                        <p>Complete home electrical systems, panel upgrades, outlet installation, and lighting solutions for your home.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🏢</div>
+                        <h3>Commercial Services</h3>
+                        <p>Office buildings, retail spaces, and industrial facilities electrical maintenance and installation services.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚨</div>
+                        <h3>Emergency Repairs</h3>
+                        <p>24/7 emergency electrical services for power outages, electrical fires, and urgent safety issues.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💡</div>
+                        <h3>Smart Home Installation</h3>
+                        <p>Modern smart switches, automated lighting systems, and home automation solutions.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">⚡</div>
+                        <h3>Panel Upgrades</h3>
+                        <p>Electrical panel replacements and upgrades to meet modern power demands safely and efficiently.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Safety Inspections</h3>
+                        <p>Comprehensive electrical safety inspections and code compliance assessments for your property.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator" id="calculator">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get an Instant Quote</h2>
+                    <p>Use our calculator to get an estimated cost for your electrical project</p>
+                </div>
+                <div class="calc-container">
+                    <form class="calc-form">
+                        <div class="form-group">
+                            <label for="service-type">Service Type</label>
+                            <select id="service-type">
+                                <option value="outlet">Outlet Installation</option>
+                                <option value="lighting">Lighting Installation</option>
+                                <option value="panel">Panel Upgrade</option>
+                                <option value="wiring">Rewiring</option>
+                                <option value="smart">Smart Home Setup</option>
+                                <option value="inspection">Safety Inspection</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="property-size">Property Size (sq ft)</label>
+                            <input type="number" id="property-size" placeholder="e.g., 1500" min="100" max="10000" value="1500">
+                        </div>
+                        <div class="form-group">
+                            <label for="urgency">Urgency Level</label>
+                            <select id="urgency">
+                                <option value="standard">Standard (1-3 days)</option>
+                                <option value="urgent">Urgent (Same day)</option>
+                                <option value="emergency">Emergency (Within hours)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="complexity">Project Complexity</label>
+                            <select id="complexity">
+                                <option value="simple">Simple</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="complex">Complex</option>
+                            </select>
+                        </div>
+                        <div class="calc-result">
+                            <h3 id="estimate-amount">$150</h3>
+                            <p>Estimated cost for your project</p>
+                            <small>*Final price may vary based on inspection and material costs</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team" id="team">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Expert Team</h2>
+                    <p>Meet our certified electricians with years of experience and commitment to safety</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">👨‍🔧</div>
+                        <div class="member-info">
+                            <h3>Mike Johnson</h3>
+                            <div class="role">Master Electrician</div>
+                            <p>Licensed master electrician with 20+ years experience in residential and commercial electrical systems.</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">👩‍🔧</div>
+                        <div class="member-info">
+                            <h3>Sarah Davis</h3>
+                            <div class="role">Smart Home Specialist</div>
+                            <p>Expert in home automation and smart electrical systems with advanced certifications in IoT integration.</p>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-photo">👨‍🔧</div>
+                        <div class="member-info">
+                            <h3>Tom Wilson</h3>
+                            <div class="role">Safety Inspector</div>
+                            <p>Certified electrical inspector specializing in code compliance and safety assessments for all property types.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get In Touch</h2>
+                    <p>Ready to start your electrical project? Contact us for a free consultation</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@powerproelectric.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Electric Avenue<br>Your City, ST 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Mon-Fri: 7AM-6PM<br>Sat: 8AM-4PM<br>24/7 Emergency Service</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Needed</label>
+                                <select id="service" required>
+                                    <option value="">Select a service</option>
+                                    <option value="residential">Residential Wiring</option>
+                                    <option value="commercial">Commercial Services</option>
+                                    <option value="emergency">Emergency Repair</option>
+                                    <option value="smart-home">Smart Home Installation</option>
+                                    <option value="panel-upgrade">Panel Upgrade</option>
+                                    <option value="inspection">Safety Inspection</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Project Details</label>
+                                <textarea id="message" placeholder="Tell us about your electrical project..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>PowerPro Electric</h3>
+                    <p>Your trusted electrical contractor serving the community with reliable, safe, and professional electrical services since 2008.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">Residential Wiring</a></li>
+                        <li><a href="#services">Commercial Services</a></li>
+                        <li><a href="#services">Emergency Repairs</a></li>
+                        <li><a href="#services">Smart Home Installation</a></li>
+                        <li><a href="#services">Panel Upgrades</a></li>
+                        <li><a href="#services">Safety Inspections</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#calculator">Get Quote</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📞 (555) 123-4567</li>
+                        <li>📧 info@powerproelectric.com</li>
+                        <li>📍 123 Electric Avenue<br>&nbsp;&nbsp;&nbsp;&nbsp;Your City, ST 12345</li>
+                        <li>🏆 Licensed & Insured</li>
+                        <li>⭐ BBB A+ Rating</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PowerPro Electric. All rights reserved. | License #EL123456 | Fully Insured</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = 80;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Interactive Calculator
+        function calculateEstimate() {
+            const serviceType = document.getElementById('service-type').value;
+            const propertySize = parseInt(document.getElementById('property-size').value) || 1500;
+            const urgency = document.getElementById('urgency').value;
+            const complexity = document.getElementById('complexity').value;
+
+            // Base prices for different services
+            const basePrices = {
+                outlet: 150,
+                lighting: 200,
+                panel: 1500,
+                wiring: 8,
+                smart: 500,
+                inspection: 300
+            };
+
+            let basePrice = basePrices[serviceType] || 200;
+
+            // For wiring, calculate per square foot
+            if (serviceType === 'wiring') {
+                basePrice = basePrice * Math.ceil(propertySize / 100) * 10;
+            }
+
+            // Urgency multipliers
+            const urgencyMultipliers = {
+                standard: 1.0,
+                urgent: 1.3,
+                emergency: 1.8
+            };
+
+            // Complexity multipliers
+            const complexityMultipliers = {
+                simple: 1.0,
+                moderate: 1.4,
+                complex: 2.0
+            };
+
+            const finalPrice = Math.round(
+                basePrice * 
+                urgencyMultipliers[urgency] * 
+                complexityMultipliers[complexity]
+            );
+
+            document.getElementById('estimate-amount').textContent = `$${finalPrice.toLocaleString()}`;
+        }
+
+        // Add event listeners to calculator inputs
+        document.getElementById('service-type').addEventListener('change', calculateEstimate);
+        document.getElementById('property-size').addEventListener('input', calculateEstimate);
+        document.getElementById('urgency').addEventListener('change', calculateEstimate);
+        document.getElementById('complexity').addEventListener('change', calculateEstimate);
+
+        // Contact form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            
+            setTimeout(() => {
+                submitBtn.textContent = 'Message Sent! ✓';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    this.reset();
+                }, 2000);
+            }, 1000);
